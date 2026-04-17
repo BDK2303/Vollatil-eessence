@@ -1,0 +1,485 @@
+/* Reset básico e box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Gradiente dourado no body */
+html,
+body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Navbar fixa no topo */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgb(0, 0, 0);
+    /* leve transparência */
+    padding: 15px 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* centraliza links */
+}
+
+/* Botão hambúrguer */
+.menu-toggle {
+    position: absolute;
+    top: 0.5px;
+    left: 20px;
+    /* canto superior esquerdo */
+    font-size: 50px;
+    background: none;
+    /* remove fundo indesejado */
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    z-index: 11;
+    /* acima da navbar */
+    text-decoration: none;
+}
+
+/* Menu lateral escondido */
+.menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    /* escondido inicialmente */
+    width: 250px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    /* fundo claro */
+    padding-top: 80px;
+    /* inicia abaixo da navbar */
+    transition: left 0.3s ease;
+    z-index: 9;
+}
+
+/* Menu ativo (aparece) */
+.menu.active {
+    left: 0;
+}
+
+/* Container do menu (transparente) */
+.menu-container {
+    background-color: transparent;
+}
+
+/* Lista de links da navbar */
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    /* centraliza os links */
+    gap: 200px;
+    /* espaçamento entre links */
+}
+
+.navbar ul li {
+    margin: 0;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    transition: all 0.3s;
+    font-size: 30px;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a:focus {
+    color: #FFD700;
+    text-shadow: 0 0 8px #FFD700;
+}
+
+/* Estilo dos links do menu lateral */
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu ul li {
+    padding: 15px;
+}
+
+.menu ul li a {
+    color: #000;
+    /* destaque no fundo claro */
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.menu ul li a:hover {
+    color: #FFD700;
+}
+
+/* Fundo da tela */
+.background img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Área central flexível */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    gap: 20px;
+    padding-top: 80px;
+}
+
+/* Imagens */
+.logo {
+    position: relative;
+    top: -300px;
+    width: 600px;
+    max-width: 90%;
+    height: auto;
+    margin: 10px 0;
+}
+
+.nome {
+    position: relative;
+    top: -600px;
+    width: auto;
+    max-width: 60%;
+    height: auto;
+    margin-top: 20px;
+}
+
+.bnvd {
+    position: relative;
+    top: -50px;
+    width: auto;
+    max-width: 50%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.zona-de-texto {
+    position: absolute;
+    background-color: black;
+    top: 65.1px;
+    width: 220px;
+    height: 1680px;
+    right: 0px;
+    opacity: 40%;
+
+}
+
+.zona-de-texto-p {
+    font-size: 25px;
+    color: #ffffff;
+    position: absolute;
+    line-height: 1.5;
+    font-family: 'Iosevka Charon';
+    width: 12%;
+    height: 300px;
+    right: 10px;
+    top: 100px;
+    word-spacing: 20px;
+
+}
+
+
+
+.card-cosmetico1,
+.card-cosmetico2 {
+
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: 1px solid black;
+
+}
+
+/* Cards atrás das imagens de cosméticos */
+.card-cosmetico1 {
+    display: flex;
+    position: absolute;
+    right: 300px;
+    top: 1100px;
+    width: 320px;
+    height: 440px;
+    background: linear-gradient(to top, #F8E4B4, #FFD700);
+    z-index: -0.5;
+}
+
+.card-cosmetico2 {
+    display: flex;
+    position: absolute;
+    left: 300px;
+    top: 1100px;
+    width: 320px;
+    height: 500px;
+    background: linear-gradient(to top, #F8E4B4, #FFD700);
+    z-index: -0.5;
+}
+
+/* Cosméticos */
+.cosmetico1,
+.cosmetico2 {
+    width: 300px;
+    border: 1.5px solid black;
+    display: flex;
+    border-radius: 10px;
+
+}
+
+.cosmetico1 {
+    position: absolute;
+    right: 310px;
+    transform: translateY(-50%);
+    max-width: 300px;
+    top: -220px;
+    box-shadow: 0.5px 0px 15px rgba(224, 4, 4, 0.726);
+}
+
+.cosmetico2 {
+    position: absolute;
+    left: 310px;
+    transform: translateY(-50%);
+    max-width: 300px;
+    top: -220px;
+    box-shadow: 0.5px 0px 15px rgba(224, 4, 4, 0.726);
+
+}
+
+
+.fundo-txt2,
+.fundo-txt1 {
+
+    background: black;
+
+}
+
+
+.fundo-txt2,
+.fundo-txt1 {
+
+    background: black;
+    z-index: 1;
+
+}
+
+/* 🔥 ADIÇÃO NECESSÁRIA (SEM MEXER NO RESTO) */
+.bloco-cosm1,
+.bloco-cosm2 {
+    position: relative;
+}
+
+.fundo-txt1 {
+    position: absolute;
+    padding: 120px 149px;
+    width: 100px;
+    height: 100px;
+    top: -110px;
+    left: 311px;
+    border-radius: 15px;
+    box-shadow: 3px 3px 15px rgba(224, 66, 4, 0.8);
+
+}
+
+.fundo-txt2 {
+    position: absolute;
+    padding: 90px 149px;
+    width: 100px;
+    height: 100px;
+    top: -110px;
+    right: 311px;
+    border-radius: 15px;
+    box-shadow: 3px 3px 15px rgba(224, 66, 4, 0.8);
+
+}
+
+/* Textos */
+.txt1,
+.txt2 {
+    color: #ffffff;
+    position: absolute;
+    line-height: 1.5;
+    font-family: 'Iosevka Charon';
+    font-size: large;
+    text-align: left;
+    z-index: 999;
+    /* 🔥 ALTERADO */
+}
+
+/* TEXTO 1 */
+.txt1 {
+    width: 18%;
+    top: 1355px;
+    left: 320px;
+    text-align: left;
+
+}
+
+/* TEXTO 2 */
+.txt2 {
+    width: 18%;
+    top: 1355px;
+    right: 330px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .logo {
+        width: 300px;
+    }
+
+    .nome {
+        max-width: 80%;
+    }
+
+    .bnvd {
+        max-width: 70%;
+    }
+
+    .navbar ul {
+        gap: 25px;
+    }
+}
+
+.card-pc {
+
+    position: absolute;
+    background: linear-gradient(to top, #F8E4B4, #FFD700);
+width: 350px;
+left: 30px;
+top: 200px;
+border-radius: 15px;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.9);
+
+}
+
+.alt-pc{
+padding: 5px;
+position: relative;
+background-color: #000;
+color: #ffffff;
+border-radius: 10px;
+font-size: medium;
+width: 330px;
+left: 10px;
+bottom: 10px;
+box-shadow: 3px 3px 15px rgba(224, 66, 4, 0.8);
+
+}
+
+.img-pc img{
+position: relative;
+margin-top: 20px;
+margin-bottom: 20px;
+width: 260px;
+left: 40px;
+box-shadow: 5px 5px 15px rgba(224, 66, 4, 0.8);
+border: 1px solid black;
+
+
+}
+
+/* Footer */
+footer {
+    position: absolute;
+    background-color: black;
+    color: #ffffff;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    top: 1700px;
+}
+
+/* ========================= */
+/* RESPONSIVIDADE GLOBAL */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    /* Evita rolagem lateral bugada */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Tudo respeita a tela */
+    * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Containers principais */
+    .container,
+    .empresa-container,
+    .navbar,
+    .content,
+    .box {
+        width: 100% !important;
+        padding: 10px !important;
+    }
+
+    /* Textos */
+    h1, h2, h3 {
+        font-size: 90% !important;
+        text-align: center;
+    }
+
+    p {
+        font-size: 95% !important;
+        text-align: center;
+    }
+
+    /* Imagens nunca quebram layout */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Navbar vira vertical */
+    .nav-links {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 10px;
+    }
+
+    /* Botões */
+    button, .btn {
+        width: 100% !important;
+        max-width: 300px;
+    }
+
+    /* Se tiver elementos ABSOLUTE, suaviza sem mudar posição no PC */
+    [style*="position: absolute"],
+    .absolute {
+        position: relative !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
+        margin: 10px auto;
+        display: block;
+    }
+}
